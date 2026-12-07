@@ -1,12 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-PQRCTS34"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Aurelia Heights | Luxury 3 BHK Residences in Chennai</title>
@@ -1022,6 +1016,18 @@
             mode: 'no-cors',
             body: leadData
           });
+
+          // Carry only non-sensitive form details to the Thank You page.
+          // Do not put names, phone numbers, or email addresses in the Data Layer.
+          const leadTrackingData = {
+            enquiry_type: 'property_enquiry',
+            property_name: 'Aurelia Heights',
+            form_name: 'Book a Free Site Visit',
+            preferred_configuration: configInput.value.trim(),
+            preferred_site_visit_date: visitDateInput.value.trim(),
+            lead_source: 'Website'
+          };
+          sessionStorage.setItem('aurelia_lead_tracking', JSON.stringify(leadTrackingData));
 
           // no-cors responses are opaque, so the browser cannot read the
           // Apps Script success message. The request is sent before redirect.
